@@ -1,0 +1,14 @@
+{
+  "name": "Remote Patient Health Monitoring",
+  "short_name": "RPHMS",
+  "description": "Live vital-sign monitoring and alerts for doctors and patients",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f4f6fb",
+  "theme_color": "#1d4ed8",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

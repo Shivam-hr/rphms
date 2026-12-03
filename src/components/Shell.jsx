@@ -1,6 +1,7 @@
 import { Bell, LogOut, HeartPulse, CalendarDays } from 'lucide-react'
 import { supabase } from '../supabase'
 import { Avatar } from './ui'
+import InstallPush from './InstallPush.jsx'
 
 export default function Shell({ profile, nav, view, setView, alertCount, live, children }) {
   const today = new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })
@@ -46,7 +47,10 @@ export default function Shell({ profile, nav, view, setView, alertCount, live, c
             )}
           </div>
         </header>
-        <div className="content">{children}</div>
+        <div className="content">
+          <InstallPush profile={profile} />
+          {children}
+        </div>
       </div>
     </div>
   )

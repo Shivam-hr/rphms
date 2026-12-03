@@ -27,12 +27,13 @@ const gen = {
   spo2:         { unit: '%',    ok: () => round(rnd(96, 99)),         bad: () => round(rnd(84, 93)) },
 }
 const types = Object.keys(gen)
+const abnormalRate = Number(process.env.SIM_ABNORMAL_RATE ?? 0.15) // set 0 for a quiet demo
 const intervalMs = Number(process.env.SIM_INTERVAL_MS || 3000)
 
 setInterval(async () => {
   const type = types[Math.floor(Math.random() * types.length)]
   const g = gen[type]
-  const value = Math.random() < 0.15 ? g.bad() : g.ok()
+  const value = Math.random() < abnormalRate ? g.bad() : g.ok()
   const { error } = await supabase.from('vitals').insert({ patient_id: patientId, vital_type: type, value, unit: g.unit })
   console.log(error ? `ERROR ${error.message}` : `sent ${type} = ${value} ${g.unit}`)
 }, intervalMs)
